@@ -1,0 +1,11 @@
+streamlit>=1.50
+pandas>=2.0
+requests>=2.31
+beautifulsoup4>=4.12
+python-dotenv>=1.0
+argon2-cffi>=23.1
+cryptography>=42.0
+Pillow>=10.1
+moviepy>=2.0
+imageio-ffmpeg>=0.5
+pytest>=8.0
