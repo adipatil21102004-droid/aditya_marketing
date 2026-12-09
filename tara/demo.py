@@ -31,7 +31,7 @@ BRIHAT_PROFILE = {
 }
 
 DEMO_USERS = [
-    ("admin@tara.demo", "Asha (Admin)", "ADMIN"),
+    ("aditya@gmail.com", "Aditya (Admin)", "ADMIN"),
     ("manager@tara.demo", "Meera (Marketing manager)", "MARKETING_MANAGER"),
     ("creator@tara.demo", "Kiran (Content creator)", "CONTENT_CREATOR"),
     ("approver@tara.demo", "Ravi (Approver)", "APPROVER"),

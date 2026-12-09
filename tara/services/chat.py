@@ -1,4 +1,4 @@
-"""TARA chat (step 3): text or voice -> intent -> action. Every action makes DRAFTS only."""
+"""Aditya chat (step 3): text or voice -> intent -> action. Every action makes DRAFTS only."""
 from __future__ import annotations
 
 import calendar
@@ -12,7 +12,7 @@ from ..security import PermissionDenied, User, require
 from . import ads, analytics, brand, creative, festivals, learning, planner, review
 
 HELP = (
-    "I'm TARA, your marketing assistant. Try:\n"
+    "I'm Aditya, your marketing assistant. Try:\n"
     "- **Plan next month** or *plan January 2027*\n"
     "- **Make a Diwali campaign** (any upcoming festival)\n"
     "- **Make a post about MirroResume** / **make a reel about mocknowai**\n"
@@ -163,7 +163,7 @@ def handle(actor: User, text: str) -> dict:
         else:
             p = brand.get_profile()
             ctx = brand.brand_brief(p) if p else "No brand profile yet."
-            res = router.text("chat.general", f"{ctx}\n\nOwner asks: {text}\nAnswer briefly as TARA.",
+            res = router.text("chat.general", f"{ctx}\n\nOwner asks: {text}\nAnswer briefly as Aditya.",
                               offline=lambda: "I can plan, draft posts and reels, prepare paused ads and report "
                                               "results.\n\n" + HELP)
             out["text"] = res.text

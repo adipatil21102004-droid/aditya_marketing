@@ -1,4 +1,4 @@
-"""TARA command line.
+"""Aditya command line.
 
   python cli.py init                 create the database
   python cli.py create-owner         create the one OWNER account (asks for a password)
@@ -121,7 +121,7 @@ def cmd_webhook(a) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="TARA command line")
+    p = argparse.ArgumentParser(description="Aditya command line")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init").set_defaults(fn=lambda a: (db.init_db(), print("Database ready.")))
     c = sub.add_parser("create-owner"); c.add_argument("--email"); c.add_argument("--name")

@@ -1,6 +1,6 @@
 """Meta ads assistant (steps 8b and 9): draft -> create PAUSED -> owner activates.
 
-* TARA drafts audience, budget and copy from an approved post.
+* Aditya drafts audience, budget and copy from an approved post.
 * OWNER/ADMIN creates it on Meta with every object PAUSED (dry-run by default).
 * Only the OWNER can activate. Leads from click-to-WhatsApp land in ``leads``.
 """

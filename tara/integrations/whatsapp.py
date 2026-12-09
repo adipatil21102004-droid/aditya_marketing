@@ -1,6 +1,6 @@
 """WhatsApp Business Cloud API webhook parsing (leads from click-to-WhatsApp ads).
 
-TARA only records the lead. It never sends replies (no customer-handling agent).
+Aditya only records the lead. It never sends replies (no customer-handling agent).
 """
 from __future__ import annotations
 

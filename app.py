@@ -1,4 +1,4 @@
-"""TARA - AI digital marketing assistant (Streamlit UI).
+"""Aditya - AI digital marketing assistant (Streamlit UI).
 
 Run: streamlit run app.py
 """
@@ -18,7 +18,7 @@ from tara.security import (ROLE_LABELS, ROLES, AuthError, PermissionDenied, audi
                            login, logout, set_user_active, user_from_session)
 from tara.services import (ads, analytics, brand, chat, creative, festivals, learning, planner, publishing, review)
 
-st.set_page_config(page_title="TARA - Marketing Assistant", page_icon="✨", layout="wide")
+st.set_page_config(page_title="Aditya - Marketing Assistant", page_icon="✨", layout="wide")
 db.init_db()
 
 STATUS_BADGE = {"planned": "⚪ planned", "draft": "📝 draft", "in_review": "🟡 in review", "approved": "✅ approved",
@@ -65,7 +65,7 @@ def show_media(v: dict | None, width: int = 320) -> None:
 def login_screen() -> None:
     c1, c2, c3 = st.columns([1, 1.2, 1])
     with c2:
-        st.markdown("## ✨ TARA")
+        st.markdown("## ✨ Aditya")
         st.caption("AI digital marketing assistant · approval-first · nothing publishes without your OK")
         with st.form("login"):
             email = st.text_input("Email")
@@ -91,10 +91,10 @@ if not user:
 settings = get_settings()
 
 # ------------------------------------------------------------------ sidebar
-PAGES = ["Workflow", "Ask TARA", "Brand", "Planner", "Drafts & review", "Schedule & publish", "Ads & leads",
+PAGES = ["Workflow", "Ask Aditya", "Brand", "Planner", "Drafts & review", "Schedule & publish", "Ads & leads",
          "Analytics", "Admin"]
 with st.sidebar:
-    st.markdown("### ✨ TARA")
+    st.markdown("### ✨ Aditya")
     st.write(f"**{user.name}**  \n{ROLE_LABELS[user.role]} · {user.email}")
     page = st.radio("Go to", PAGES, label_visibility="collapsed", key="page")
     st.divider()
@@ -112,7 +112,7 @@ with st.sidebar:
 # ------------------------------------------------------------------ pages
 def page_workflow() -> None:
     st.title("Workflow")
-    st.caption("The 11-step TARA loop. Counts are live from the database.")
+    st.caption("The 11-step Aditya loop. Counts are live from the database.")
     p = brand.get_profile()
     with db.connect() as conn:
         c = {r["status"]: r["n"] for r in db.rows(conn, "SELECT status, COUNT(*) n FROM content_items GROUP BY status")}
@@ -128,7 +128,7 @@ def page_workflow() -> None:
         ("1. Login - role checked", f"You are {ROLE_LABELS[user.role]}"),
         ("2. Brand setup from website link", (f"{p['name']} · {'reviewed' if p['reviewed'] else 'DRAFT - review it'}"
                                              if p else "Not set up")),
-        ("3. Ask TARA - chat or voice", "Text always; voice needs a Gemini/OpenAI key"),
+        ("3. Ask Aditya - chat or voice", "Text always; voice needs a Gemini/OpenAI key"),
         ("4. Plan - brand + festivals + past results", f"{n_plans} plan(s) · {c.get('planned', 0)} planned items"),
         ("5. Create drafts - image, reel, caption", f"{c.get('draft', 0)} drafts · AI: {' → '.join(text_p)}"),
         ("6. Owner review", f"{c.get('in_review', 0)} waiting · {c.get('skipped', 0)} archived"),
@@ -158,14 +158,14 @@ def page_workflow() -> None:
         st.subheader("Upcoming festivals")
         for f in festivals.upcoming(days=60)[:8]:
             st.write(f"📅 {f['date']} · {f['name']}")
-        st.subheader("Rules TARA follows")
+        st.subheader("Rules Aditya follows")
         st.markdown("- Only drafts are created by AI\n- Only the exact approved version can be scheduled or "
                     "used in an ad\n- No self-approval\n- Auto-publish off, ads created paused, only the Owner "
                     "activates\n- Official APIs only; dry-run until you switch to live")
 
 
 def page_chat() -> None:
-    st.title("Ask TARA")
+    st.title("Ask Aditya")
     st.caption("Type or record a voice note. Every request creates drafts only.")
     for m in chat.history(user):
         with st.chat_message("user" if m["role"] == "user" else "assistant", avatar=None if m["role"] == "user" else "✨"):
@@ -187,9 +187,9 @@ def page_chat() -> None:
         if col.button(q, use_container_width=True):
             st.session_state["pending_chat"] = q
             st.rerun()
-    prompt = st.chat_input("Ask TARA… e.g. 'make a reel about mocknowai'") or st.session_state.pop("pending_chat", None)
+    prompt = st.chat_input("Ask Aditya… e.g. 'make a reel about mocknowai'") or st.session_state.pop("pending_chat", None)
     if prompt:
-        with st.spinner("TARA is working…"):
+        with st.spinner("Aditya is working…"):
             chat.handle(user, prompt)
         st.rerun()
 
@@ -406,7 +406,7 @@ def page_ads() -> None:
         c1, c2 = st.columns([3, 1])
         pick = c1.selectbox("Make an ad from approved post", list(opts))
         c2.write(""); c2.write("")
-        if c2.button("Draft ad with TARA", type="primary"):
+        if c2.button("Draft ad with Aditya", type="primary"):
             run(ads.draft_ad, user, opts[pick], ok="Ad drafted"); st.rerun()
     for ad in ads.list_ads():
         aud = db.loads(ad["audience"], {})
@@ -449,7 +449,7 @@ def page_ads() -> None:
     if user.can("leads.view"):
         st.subheader("Leads")
         st.caption("From click-to-WhatsApp ads (WhatsApp Cloud API webhook: `python cli.py webhook`). "
-                   "TARA records leads only and never replies.")
+                   "Aditya records leads only and never replies.")
         leads = analytics.list_leads(user)
         if leads:
             df = pd.DataFrame(leads)[["created_at", "name", "phone", "message", "campaign", "source", "simulated"]]
@@ -526,6 +526,6 @@ def page_admin() -> None:
         st.caption("Cost column is a rough estimate for budgeting, not billing data.")
 
 
-{"Workflow": page_workflow, "Ask TARA": page_chat, "Brand": page_brand, "Planner": page_planner,
+{"Workflow": page_workflow, "Ask Aditya": page_chat, "Brand": page_brand, "Planner": page_planner,
  "Drafts & review": page_drafts, "Schedule & publish": page_schedule, "Ads & leads": page_ads,
  "Analytics": page_analytics, "Admin": page_admin}[page]()

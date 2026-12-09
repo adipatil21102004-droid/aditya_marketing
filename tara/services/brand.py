@@ -22,7 +22,7 @@ from ..config import get_settings
 from ..security import User, audit, require
 
 DEFAULT_COLORS = ["#1E1B4B", "#F59E0B", "#FFFFFF"]
-USER_AGENT = "TARA-BrandSetup/1.0 (+marketing assistant; respects robots.txt)"
+USER_AGENT = "Aditya-BrandSetup/1.0 (+marketing assistant; respects robots.txt)"
 
 
 class BrandError(Exception):

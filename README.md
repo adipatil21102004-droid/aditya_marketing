@@ -1,6 +1,6 @@
-# TARA: AI digital marketing assistant (end-to-end prototype)
+# Aditya: AI digital marketing assistant (end-to-end prototype)
 
-TARA is the only AI assistant in this app. It plans, drafts and reports on marketing for one brand
+Aditya is the only AI assistant in this app. It plans, drafts and reports on marketing for one brand
 (seeded with **BrihatLabs**, https://www.brihatlabs.com/). It never replies to customers and never
 publishes anything that an approver has not approved, down to the exact version.
 
@@ -24,7 +24,7 @@ official API, plus an offline or dry-run mode that is on by default:
 |---|---|---|
 | 1. Login, role checked | Login screen; every action re-checks the role in the DB | `tara/security.py` |
 | 2. Brand setup from website link | **Brand** → Scan website → review → *Save as reviewed* | `tara/services/brand.py` |
-| 3. Ask TARA (chat or voice) | **Ask TARA** | `tara/services/chat.py` |
+| 3. Ask Aditya (chat or voice) | **Ask Aditya** | `tara/services/chat.py` |
 | 4. Plan: brand + festivals + past results | **Planner** → Plan month | `tara/services/planner.py`, `festivals.py` |
 | 5. Create drafts (image, reel, caption, hashtags) via AI router | **Planner** → Create drafts, or chat | `tara/services/creative.py`, `tara/ai/router.py` |
 | 6. Owner review: approve, edit, skip | **Drafts & review** | `tara/services/review.py` |
@@ -91,21 +91,21 @@ pytest
 
 `seed-demo` asks for one password and gives it to these users:
 `admin@tara.demo`, `manager@tara.demo`, `creator@tara.demo`, `approver@tara.demo`.
-It plans next month, creates 4 drafts, approves one, edits and approves one (so TARA learns
-"shorter, fewer emojis"), skips the reel (so TARA learns "fewer reels"), publishes one post in
+It plans next month, creates 4 drafts, approves one, edits and approves one (so Aditya learns
+"shorter, fewer emojis"), skips the reel (so Aditya learns "fewer reels"), publishes one post in
 dry-run, schedules one on LinkedIn, drafts an ad, creates it paused, activates it as Owner, and
 refreshes simulated analytics.
 
 Then try it yourself:
 
-1. Log in as **manager@tara.demo** → **Ask TARA** → "Make a Republic Day campaign", then
+1. Log in as **manager@tara.demo** → **Ask Aditya** → "Make a Republic Day campaign", then
    "make drafts for the plan". Or "make a reel about mocknowai".
 2. **Drafts & review** → open a draft → *Submit for review*.
 3. Log in as **approver@tara.demo** → **Drafts & review** → edit the caption (new version), then
    notice you can't approve your own edit. Log in as the **Owner** and approve it.
 4. Log in as **admin@tara.demo** → **Schedule & publish** → pick a time → *Schedule*. Press
    *Run scheduler now*: the post becomes **ready**, not published (auto-publish is off). Press *Publish now*.
-5. **Ads & leads** → *Draft ad with TARA* → *Create on Meta (paused)*. As admin, *Activate* is
+5. **Ads & leads** → *Draft ad with Aditya* → *Create on Meta (paused)*. As admin, *Activate* is
    disabled. Log in as the **Owner** → *Activate*.
 6. **Analytics** → *Refresh analytics* → read the weekly report and "what feeds the next plan".
 7. **Planner** → plan the following month: the learned preferences change the format mix and captions.
